@@ -1,0 +1,11 @@
+services:
+  master:
+    build: .
+    command: >
+      python master.py
+      --url https://www.dlsu.edu.ph
+      --minutes ${MINUTES:-2}
+      --nodes ${WORKERS:-3}
+    ports:
+      - "5557:5557"   #make PUSH socket accessible
+      - "5558:5558"

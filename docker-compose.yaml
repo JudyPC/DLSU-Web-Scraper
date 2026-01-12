@@ -1,0 +1,21 @@
+services:
+  master:
+    build: .
+    command: >
+      python master.py
+      --url https://www.dlsu.edu.ph
+      --minutes ${MINUTES:-2}
+      --nodes ${WORKERS:-3}
+    ports:
+      - "5557:5557"   #make PUSH socket accessible
+      - "5558:5558"
+    networks: [scraper_net]
+
+  worker:
+    build: .
+    command: python worker.py --master master
+    depends_on: [master]
+    networks: [scraper_net]
+    scale: ${WORKERS:-3}
+networks:
+  scraper_net:

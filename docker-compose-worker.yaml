@@ -1,0 +1,5 @@
+services:
+  worker:
+    build: .
+    command: python worker.py --master ${MASTER_IP:-10.2.13.16}
+
